@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de observação de aves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sóbrio e didático, o mesmo registro do caderno do TFG
+   IDEA   o caderno Avistar Urbano reformatado para a tela do celular
+   PICTURE aberturas quadradas em cor chapada e esquemas em traço fino, como pranchas
+   COLOUR uma cor por capítulo, tiradas do caderno, sobre páginas brancas
+   TYPE   Outfit leve no corpo, Outfit 400 em caixa alta nos títulos
+   LAYOUT menu fixo no topo, abertura quadrada, página branca com subtítulos numerados */
+:root{color-scheme:light;--g:#2E4926;--ink:#3a3f38;--mute:#6f756d;--line:#dcdcd4;--bg:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:#e9e8e2;color:var(--ink);font:300 16px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.book{max-width:560px;margin:0 auto;background:var(--bg)}
+.page{padding:40px 26px 34px}
+p{margin:0 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid #c4c46e;outline-offset:2px}
+
+/* menu */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;overflow-x:auto;scrollbar-width:none;max-width:560px;margin:0 auto;padding:0 10px}
+nav .scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 10px;font-size:14px;font-weight:400;text-decoration:none;color:var(--mute);border-bottom:2px solid transparent}
+nav a small{font-size:11px;font-weight:300}
+nav a.on{color:var(--ink);border-bottom-color:var(--c,var(--g))}
+
+/* capa e aberturas */
+.cover{background:#fff;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 0 24px;border-bottom:1px solid var(--line)}
+.cover img{display:block;width:100%;height:auto;margin-top:34px}
+.cover .proj{font-size:clamp(30px,8.4vw,38px);font-weight:500;letter-spacing:.03em;line-height:1.05;text-transform:uppercase;color:var(--g);margin:0 26px;text-align:center}
+.cover h1{font-size:clamp(15px,4.2vw,18px);font-weight:500;letter-spacing:.04em;line-height:1.3;text-transform:uppercase;color:var(--g);margin:8px 26px 0}
+.cover .sub{max-width:22em;margin-left:auto!important;margin-right:auto!important;line-height:1.3;font-size:13px;font-weight:400;color:var(--g);opacity:.75;margin:14px 26px 0;text-align:center}
+.open{background:var(--g);color:#fff}
+.open figure{position:relative;margin:0;aspect-ratio:5/6;overflow:hidden}
+.open figure img{display:block;width:100%;height:100%;object-fit:cover}
+.open figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(0,0,0,0) 20%);pointer-events:none}
+.open .credit{position:absolute;z-index:1;top:16px;left:20px;right:20px;margin:0;font-size:12px;line-height:1.35;text-align:left;font-weight:400;color:#fff}
+.open .credit i{font-weight:300}
+.open .band{padding:22px 26px 26px}
+.open .n{font-size:16px;display:block}
+.open h2{font-size:clamp(26px,7.4vw,34px);font-weight:400;text-transform:uppercase;line-height:1.08;margin:2px 0 0}
+
+.toc h2{font-size:24px;font-weight:400;text-transform:uppercase;color:var(--g);margin:0 0 16px}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc a{display:grid;grid-template-columns:34px 1fr;align-items:center;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc span{font-weight:400}
+
+h3{font-size:17px;font-weight:400;margin:28px 0 12px;color:var(--c,var(--g))}
+h3:first-child{margin-top:0}
+.cap{font-size:13px;color:var(--mute);margin:6px 0 18px;text-align:left;line-height:1.45}
+.cap b{font-weight:400}
+
+/* esquemas */
+.fig{margin:10px -6px 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:Outfit,sans-serif;font-size:12.5px;font-weight:300;fill:var(--ink)}
+.fig .lb{font-weight:400}
+
+/* quadros */
+.q{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;margin:6px 0 4px;font-weight:200}
+.q caption{caption-side:top;text-align:center;color:var(--c,var(--g));font-weight:400;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 0 8px}
+.q th{background:var(--g);color:#fff;font-weight:400;text-align:left;padding:7px 10px;font-size:13px}
+.q td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.q td:first-child{font-weight:400}
+.kit td:first-child{width:36%}
+.q em{display:block;font-size:12.5px;color:var(--mute);font-weight:200}
+.q td.v{width:52px;padding:6px 4px;vertical-align:middle;text-align:center}
+.seen{width:40px;height:40px;border-radius:50%;border:1px solid var(--c);background:#fff;color:var(--c);font:400 11px Outfit,sans-serif;cursor:pointer;padding:0}
+.seen[aria-pressed=true]{background:var(--c);color:#fff}
+.obs{font-size:12px;color:var(--mute);margin:-10px 0 18px;text-align:left}
+.count{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--c);border-bottom:1px solid var(--c);padding:10px 0;margin:4px 0 6px}
+.count b{font-size:34px;font-weight:300;color:var(--c);line-height:1}
+.count span{font-size:14px}
+.count button{margin-left:auto;font:300 13px Outfit,sans-serif;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer;min-height:40px}
+
+.sim{margin:12px 0 0}.sim img{display:block;width:100%;height:auto}
+.simlab{display:grid;grid-template-columns:46% 54%;font-size:13px;font-weight:400;color:var(--c);margin-top:6px}.simlab span:last-child{text-align:center}
+.map{position:relative;margin:10px auto 0;max-width:100%}.map img{display:block;width:100%;height:auto;margin:0 auto}
+.topo img+img{margin-top:18px}
+.topo .zoomable{cursor:zoom-in}
+button.zoom{border:0;padding:0;cursor:pointer}
+.zoom{left:4px;right:auto;top:4px}
+.zoom{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--g);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.18)}.zoom svg{width:19px;height:19px}
+.birds td.no{width:36px;text-align:center;padding-left:2px;padding-right:2px}
+.thumb{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:4px}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,28,18,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:4px;display:block}
+.lightbox p{color:#fff;font-size:15px;margin:14px 0 0;text-align:center}
+.lightbox p em{display:block;font-size:13px;opacity:.75}
+.lightbox p small{display:block;font-size:12px;opacity:.6;margin-top:6px}
+.lightbox .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:300 26px Outfit,sans-serif;cursor:pointer}
+.birds td.ph{width:68px;padding:8px 4px}.birds td.ph img{display:block;width:60px;height:60px;border-radius:4px;object-fit:cover}
+.dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:400;flex:none}
+.leg{font-size:13px;font-weight:300;line-height:1.3;margin:12px 0 0}
+.leg .lt{font-size:14px;font-weight:400;color:var(--g);text-transform:uppercase;letter-spacing:.03em;margin:0;text-align:left}
+.leg .ls{font-size:13px;color:var(--mute);margin:0 0 10px;text-align:left}
+.leg ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.leg li{display:flex;align-items:center;gap:8px}
+.leg .park{width:22px;height:12px;border:1.5px dashed #222}
+.leg .gate{width:11px;height:11px;background:#222;margin:0 5px}
+.ord{columns:2;column-gap:18px}
+.ord div{break-inside:auto}
+.ord p{margin:0 0 4px;color:var(--mute);text-align:left;break-after:avoid}
+.ord div+div p{margin-top:8px}
+.ord span{display:flex;align-items:center;gap:7px;margin-bottom:4px;break-inside:avoid}
+.ord .dot{width:20px;height:20px;font-size:11px}
+.birds .d{display:block;font-size:13.5px;font-weight:200;margin-top:3px;line-height:1.4}
+.end{background:var(--g);color:#eef1e9;padding:56px 30px 60px}
+.end span{white-space:nowrap}
+.end p{text-align:left;font-size:clamp(16px,4.6vw,19px);line-height:1.55;font-weight:300;max-width:22em;margin:0 0 22px}
+.end p:first-child{font-weight:400}
+.bars{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));align-items:end;gap:3px;height:110px;border-bottom:1px solid var(--ink);margin-top:8px}
+.bars i{display:block;background:var(--c);opacity:.35}.bars i.hi{opacity:1}
+.hrs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mute);text-align:center;margin-top:5px}
+.hrs span:nth-child(even){visibility:hidden}
+
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);color:var(--c);font-weight:400;font-size:15px}
+ol.steps b{font-weight:400;display:block}
+.num{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:8px 0 6px}
+.num dt{font-size:26px;font-weight:300;color:var(--c);white-space:nowrap;line-height:1.1}
+.num dd{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.box{border:1px solid var(--c);padding:16px 18px;margin-top:22px}
+.box b{font-weight:400;color:var(--c);display:block;margin-bottom:4px}
+.box p{margin:0}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none}
+.links a span{font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.links a b{font-weight:400}
+.links svg{flex:none;width:16px;height:16px;color:var(--c)}
+
+.refs{background:var(--g);color:#e4e8df}
+.refs h2{font-size:24px;font-weight:400;text-transform:uppercase;color:#fff;margin:0 0 16px}
+.refs p{font-size:13px;line-height:1.5;text-align:left}
+.refs a{color:#fff;word-break:break-word}
+.cred{border-top:1px solid rgba(255,255,255,.3);margin-top:22px;padding-top:18px}
+.cred p{font-size:14px;font-weight:400;line-height:1.45;color:#fff;margin:0 0 12px}
+.cred b{font-weight:500}
+.top-link{display:block;text-align:center;font-size:13px;color:#fff;padding:18px 0 4px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="book">
+
+<header class="cover" id="inicio">
+  <p class="proj">Avistar Urbano</p>
+  <h1>Manual de observação de aves</h1>
+  <p class="sub">Guia para observação em parques urbanos, com aplicação prática no Parque Ibirapuera</p>
+  <img src="capa-aves.jpg" alt="Desenho de andorinhas pousadas em fios e em voo, em tons de verde" width="1200" height="376">
+</header>
+
+<nav aria-label="Capítulos"><div class="scroll" id="menu">
+  <a href="#inicio">Início</a>
+  <a href="#c1" style="--c:#6a9476"><small>01</small>Observar</a>
+  <a href="#c2" style="--c:#6a9476"><small>02</small>Quando</a>
+  <a href="#c3" style="--c:#6a9476"><small>03</small>O que levar</a>
+  <a href="#c4" style="--c:#6a9476"><small>04</small>Como</a>
+  <a href="#c5" style="--c:#6a9476"><small>05</small>Aves</a>
+  <a href="#c6" style="--c:#6a9476"><small>06</small>Conduta</a>
+  <a href="#refs">Referências</a>
+</div></nav>
+
+<section class="page toc">
+  <h2>Começar a passarinhar</h2>
+  <ol>
+    <li><a href="#c1"><span>01</span>Observar aves</a></li>
+    <li><a href="#c2"><span>02</span>Quando observar</a></li>
+    <li><a href="#c3"><span>03</span>O que levar</a></li>
+    <li><a href="#c4"><span>04</span>Como observar</a></li>
+    <li><a href="#c5"><span>05</span>Aves do Ibirapuera</a></li>
+    <li><a href="#c6"><span>06</span>Conduta do observador</a></li>
+    <li><a href="#refs"><span></span>Referências</a></li>
+  </ol>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="perch" viewBox="0 0 40 40"><path d="M10 24c0-7 6-12 13-11l3-4 2 1-1 4c3 2 4 5 3 8l9 9-4 1-7-5c-3 3-8 3-12 1l-3 7-2-1 3-7c-3-1-4-2-4-3z" fill="currentColor"/></symbol>
+  <symbol id="duck" viewBox="0 0 40 40"><path d="M6 26c0-4 6-7 14-6 1-4 4-7 8-6 3 1 3 4 6 5l-5 1c0 2-1 3-2 4 4 1 6 3 6 5H8c-2-1-2-2-2-3z" fill="currentColor"/></symbol>
+  <symbol id="heron" viewBox="0 0 40 60"><path d="M20 8c3-2 6-1 7 1l9 1-9 2c0 3-3 6-5 9 3 3 5 7 4 12-1 4-5 7-10 7l-6 8-1-1 4-8c-3-2-4-6-3-10 1-5 6-7 9-9 1-3 2-5 1-7z" fill="currentColor"/><path d="M14 46l-1 13M18 46l1 13" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="hum" viewBox="0 0 40 40"><path d="M8 18l-7-2 7 0c2-2 5-2 7 0 3-7 9-11 15-11-5 3-8 7-9 12 3 1 5 4 5 7l7 6-9-3c-3 2-8 2-11-1-3-2-4-5-5-8z" fill="currentColor"/></symbol>
+  <symbol id="toucan" viewBox="0 0 50 40"><path d="M28 12c-3 0-6 3-6 7 0 6 3 10 8 12l-2 7 2 0 3-6 8 6 2-2-7-7c3-3 3-8 1-12 4 0 9-1 12-4-6-1-13-1-21-1z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- 01 -->
+<div class="open" id="c1">
+  <figure><img src="img/c1-bem-te-vi.jpg" alt="Bem-te-vi (Pitangus sulphuratus)" loading="lazy" style="object-position:50% 98%"><p class="credit">Bem-te-vi <i>(Pitangus sulphuratus)</i><br>Fotografia: Sâmia Munaretti</p></figure>
+  <div class="band"><h2>Observar aves</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>1.1 | O que é</h3>
+  <p>A observação de aves, que os observadores chamam de passarinhar, consiste em identificar e acompanhar as espécies no ambiente em que vivem, sem capturá-las e sem interferir no seu comportamento. É uma atividade acessível, que dispensa viagens e equipamentos caros, e que pode começar em qualquer praça arborizada da cidade.</p>
+  <p>As orientações deste manual valem para qualquer parque urbano. O Parque Ibirapuera aparece como exemplo, para mostrar na prática onde procurar as aves e quais espécies esperar.</p>
+  <h3>1.2 | O Ibirapuera como exemplo</h3>
+  <p>O parque reúne grande visitação e uma avifauna rica. O Plano Diretor do Parque Ibirapuera registra 229 espécies, 26 delas endêmicas da Mata Atlântica, distribuídas entre o lago, os bosques, o viveiro e os gramados.</p>
+  <p>Este manual acompanha o projeto Avistar Urbano, que propõe equipamentos para observação de aves, pesquisa e educação ambiental no parque, e reúne orientações básicas para quem quer começar.</p>
+  <h3>1.3 | A observação no Brasil</h3>
+  <p>Guto Carvalho e Erika Hingst-Zaher, no manual <i>Observação de aves</i>, descrevem a atividade como um passatempo que une ciência, educação, conservação e ecoturismo. No país, ela começou nos anos 1980 com os primeiros clubes de observadores e se popularizou depois da virada do milênio, com a internet e a fotografia digital, que levaram ao surgimento do encontro Avistar, em 2006, e do portal WikiAves, em 2008.</p>
+</section>
+
+<!-- 02 -->
+<div class="open" id="c2">
+  <figure><img src="img/c2-irere.jpg" alt="Irerê (Dendrocygna viduata)" loading="lazy" style="object-position:50% 50%"><p class="credit">Irerê <i>(Dendrocygna viduata)</i><br>Fotografia: Ary Bassous</p></figure>
+  <div class="band"><h2>Quando observar</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>2.1 | Melhores horários</h3>
+  <p>As aves ficam mais ativas nas primeiras horas da manhã e no fim da tarde, quando procuram alimento e cantam com mais frequência. No meio do dia, com calor e sol forte, muitas permanecem em repouso na sombra.</p>
+  <div role="img" aria-label="Esquema da atividade das aves ao longo do dia, alta entre 6h e 9h, baixa ao meio-dia e média no fim da tarde">
+    <div class="bars" id="bars"></div><div class="hrs" id="hrs"></div>
+  </div>
+  <p class="cap"><b>Esquema 1</b> Atividade das aves ao longo do dia. Padrão geral ilustrativo, que varia conforme a espécie e a estação.</p>
+  <h3>2.2 | Condições favoráveis</h3>
+  <p>Dias nublados e as horas seguintes à chuva costumam ser bons para observar, porque a temperatura fica amena e as aves saem para se alimentar. Na primavera muitas espécies se reproduzem, o que aumenta o canto e o movimento e exige mais cuidado com os ninhos.</p>
+</section>
+
+<!-- 03 -->
+<div class="open" id="c3">
+  <figure><img src="img/fim-tucanucu.jpg" alt="Tucanuçu (Ramphastos toco)" loading="lazy" style="object-position:50% 50%"><p class="credit">Tucanuçu <i>(Ramphastos toco)</i><br>Fotografia: Amer Cavalcant</p></figure>
+  <div class="band"><h2>O que levar</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>3.1 | Equipamentos</h3>
+  <p>Para começar, atenção e curiosidade são suficientes. Os itens do quadro ajudam a ver melhor e a registrar o que foi observado.</p>
+  <table class="q kit">
+    <caption>Equipamentos do observador</caption>
+    <thead><tr><th>Item</th><th>Para que serve</th></tr></thead>
+    <tbody id="kit"></tbody>
+  </table>
+  <p class="cap"><b>Quadro 1</b> Fonte: elaborado pela autora.</p>
+  <h3>3.2 | Como ler um binóculo</h3>
+  <p>Todo binóculo traz dois números gravados no corpo. O primeiro indica quantas vezes a imagem é aproximada e o segundo, o diâmetro da lente da frente em milímetros. Quanto maior a lente, mais luz entra e mais nítida fica a imagem em locais sombreados.</p>
+  <div class="fig" role="img" aria-label="Esquema de um binóculo 8x42 e do efeito do aumento de 8 vezes, em que uma ave a 80 metros parece estar a 10 metros">
+    <svg viewBox="0 0 360 250">
+      <image href="img/binoculo.jpg" x="10" y="22" width="170" height="170"/>
+      <g stroke="#3a3f38" stroke-width="1" fill="none">
+        <path d="M31 202h51M31 197v10M82 197v10"/>
+        <path d="M160 107h30"/>
+        <path d="M58 26V18M132 26V18M58 18h74" stroke-width=".8"/>
+      </g>
+      <text x="56" y="222" text-anchor="middle" class="lb">42 mm</text>
+      <text x="56" y="238" text-anchor="middle">lente objetiva</text>
+      <text x="196" y="103" class="lb">8x42</text>
+      <text x="196" y="119">8 vezes de aumento</text>
+      <text x="196" y="135">lente de 42 mm</text>
+      <text x="95" y="12" text-anchor="middle">oculares</text>
+      <g transform="translate(196 170)">
+        <path d="M0 40h150" stroke="#3a3f38" stroke-width="1"/>
+        <path d="M0 35v10M19 35v10M150 35v10" stroke="#3a3f38" stroke-width="1"/>
+        <image href="img/silhueta.png" x="141" y="25" width="16" height="12"/>
+        <image href="img/silhueta.png" x="4" y="2" width="44" height="33" opacity=".55"/>
+        <text x="0" y="60">0</text><text x="22" y="60">10 m</text><text x="150" y="60" text-anchor="end">80 m</text>
+        <text x="54" y="22" fill="#7f7e3e">com o binóculo</text>
+      </g>
+      
+    </svg>
+  </div>
+  <p class="cap"><b>Figura 1</b> Leitura de um binóculo 8x42. Com aumento de 8 vezes, uma ave a 80 metros aparece como se estivesse a 10 metros. Fonte: elaborado pela autora, com imagem do binóculo Victoptics 8x42, da Vector Optics (Pro Hunters, [20--]).</p>
+  <h3>3.3 | Vestimenta</h3>
+  <p>Roupas em tons de verde, bege e marrom chamam menos atenção das aves. Sapato confortável, boné, protetor solar e água completam o preparo para a caminhada.</p>
+</section>
+
+<!-- 04 -->
+<div class="open" id="c4">
+  <figure><img src="img/c4-carcara.jpg" alt="Carcará (Caracara plancus)" loading="lazy" style="object-position:50% 100%"><p class="credit">Carcará <i>(Caracara plancus)</i><br>Fotografia: Gilson Pereira</p></figure>
+  <div class="band"><h2>Como observar</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>4.1 | Passo a passo</h3>
+  <ol class="steps">
+    <li><span><b>Pare e escute</b>Muitas aves são ouvidas antes de serem vistas. Alguns minutos parado revelam de onde vêm os sons.</span></li>
+    <li><span><b>Procure movimento</b>Folhas que balançam sem vento, um voo curto entre galhos, algo pousado na margem do lago.</span></li>
+    <li><span><b>Use o binóculo</b>Mantenha os olhos fixos na ave e só então leve o binóculo ao rosto, sem desviar o olhar.</span></li>
+    <li><span><b>Observe os detalhes</b>Tamanho comparado a aves conhecidas, formato do bico, cores, desenhos na cabeça e na asa e modo de voar.</span></li>
+    <li><span><b>Anote antes de consultar</b>Registre ou desenhe o que viu e só depois recorra ao guia ou ao aplicativo.</span></li>
+    <li><span><b>Volte ao mesmo lugar</b>Visitar o mesmo ponto em horários diferentes é a melhor forma de conhecer as aves que vivem ali.</span></li>
+  </ol>
+  <h3>4.2 | O que reparar na ave</h3>
+  <p>Os guias de identificação descrevem as aves pelas partes do corpo. Conhecer esses nomes ajuda a anotar o que foi visto e a comparar com as descrições.</p>
+  <figure class="map topo">
+    <img src="img/topografia-1.jpg" alt="Desenho de uma ave pousada com as partes da cabeça e do corpo nomeadas" loading="lazy" width="565" height="398">
+    <img src="img/topografia-2.jpg" alt="Desenho de uma ave com a asa aberta e os grupos de penas nomeados em cores" loading="lazy" width="630" height="488">
+    <a class="zoom" href="img/topografia-ave.jpg" target="_blank" rel="noopener" aria-label="Ampliar a ilustração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></a>
+  </figure>
+  <p class="cap"><b>Figura 2</b> Partes da ave usadas na identificação. Ilustração: N. Allenspach.</p>
+  <h3>4.3 | Registro e ciência cidadã</h3>
+  <p>Os registros enviados a plataformas colaborativas são usados por pesquisadores para acompanhar as populações de aves. Uma lista simples do passeio já contribui.</p>
+  <div class="links" id="apps"></div>
+</section>
+
+<!-- 05 -->
+<div class="open" id="c5">
+  <figure><img src="img/c5-garca-moura-2.jpg" alt="Garça-moura (Ardea cocoi)" loading="lazy" style="object-position:50% 50%"><p class="credit">Garça-moura <i>(Ardea cocoi)</i><br>Fotografia: Henrique G. Teles</p></figure>
+  <div class="band"><h2>Aves do Ibirapuera</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>5.1 | Onde procurar</h3>
+  <p>Em qualquer parque, as aves se distribuem conforme o tipo de ambiente, e no Ibirapuera essa relação é fácil de perceber. As aquáticas dependem da vegetação das margens do lago para se alimentar, descansar e fazer ninhos. Os eucaliptos servem de poleiro e de ninho para gaviões e papagaios, e o viveiro, com seus canteiros floridos, atrai beija-flores e aves que se alimentam de sementes.</p>
+  <figure class="map">
+    <img class="zoomable" data-full="mapa-autora-grande.jpg" data-cap="Espécies de aves de referência no Parque Ibirapuera" src="mapa-autora.jpg" alt="Mapa do Parque Ibirapuera com a localização numerada de vinte espécies de aves de referência" loading="lazy" width="1200" height="1200">
+    <button type="button" class="zoom" data-full="mapa-autora-grande.jpg" data-cap="Espécies de aves de referência no Parque Ibirapuera" aria-label="Ampliar o mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
+  </figure>
+  <div class="leg">
+    <p class="lt">Avifauna</p>
+    <p class="ls">Localização das espécies de aves de referência no Parque Ibirapuera</p>
+    <ul class="base">
+      <li><i class="park"></i>Parque Ibirapuera</li>
+      <li><i class="gate"></i>Portões</li>
+    </ul>
+    <div class="ord" id="ord"></div>
+  </div>
+  <p class="cap"><b>Figura 3</b> Espécies de aves de referência no Parque Ibirapuera. Fonte: elaborado pela autora, com base em São Paulo (2012), SVMA, Parque Ibirapuera Conservação ([20--]) e Parque Ibirapuera Conservação e Instituto Árvores Vivas ([20--]).</p>
+
+  <h3>5.2 | Espécies para reconhecer</h3>
+  <p>Cada parque tem sua própria lista de espécies. Para outros lugares, as plataformas eBird e WikiAves permitem consultar as aves já registradas em cada local ou município.</p>
+  <p>O quadro reúne as vinte espécies indicadas no mapa, com a mesma numeração e as mesmas cores. Toque no círculo ao lado de cada uma para marcar as que você já avistou.</p>
+  <div class="count" aria-live="polite"><b id="n">0</b><span>de <span id="t">20</span> espécies avistadas</span><button type="button" id="reset">limpar</button></div>
+  <div id="birds"></div>
+  <p class="cap"><b>Quadro 2</b> Fonte: elaborado pela autora. Fotografias: Pedro Cristales, em Parque Ibirapuera Conservação ([20--]), exceto carcará, de A Passarinhóloga ([20--]).</p>
+  <p class="obs">Obs. As marcações ficam salvas apenas neste aparelho.</p>
+</section>
+
+<!-- 06 -->
+<div class="open" id="c6">
+  <figure><img src="img/c6-periquito.jpg" alt="Periquito-rico (Brotogeris tirica)" loading="lazy" style="object-position:50% 50%"><p class="credit">Periquito-rico <i>(Brotogeris tirica)</i><br>Fotografia: Amer Cavalcant</p></figure>
+  <div class="band"><h2>Conduta do observador</h2></div>
+</div>
+<section class="page" style="--c:#6a9476">
+  <h3>6.1 | Boas práticas</h3>
+  <p>Uma boa observação é aquela que não altera o comportamento da ave. As orientações a seguir têm como base o guia Vem Passarinhar, do ICMBio, e o Guia de Boas Práticas do Turismo de Observação de Aves, do Ministério do Turismo.</p>
+  <dl class="num">
+    <dt>15 m</dt><dd>Distância mínima de ninhos, dormitórios e locais de alimentação. Ovos, ninhos e a vegetação que os protege não devem ser tocados.</dd>
+    <dt>30 s</dt><dd>Duração máxima de cada trecho de playback, o canto gravado usado para atrair a ave, sempre em volume baixo, com longas pausas e nunca perto de ninhos.</dd>
+    <dt>0</dt><dd>Alimento oferecido às aves. Pão, sementes e frutas alteram a dieta e atraem animais que competem com elas.</dd>
+  </dl>
+  <div class="fig" role="img" aria-label="Esquema de um observador a no mínimo 15 metros de uma ave pousada numa árvore">
+    <svg viewBox="0 0 360 200">
+      
+      <image href="img/sil-observador.png" x="40" y="98" width="25" height="52"/>
+      <image href="img/sil-arvore.png" x="236" y="0" width="101" height="150"/>
+      <image href="img/silhueta.png" x="276" y="87" width="14" height="10"/>
+      <g stroke="#3a3f38" stroke-width="1" fill="none"><path d="M58 168h228M58 162v12M286 162v12"/><path d="M248 92h24" stroke-width=".7"/></g>
+      <text x="172" y="190" text-anchor="middle" class="lb">mínimo de 15 m</text>
+      <text x="244" y="96" text-anchor="end">ninho</text>
+    </svg>
+  </div>
+  <p class="cap"><b>Esquema 2</b> Distância mínima entre o observador e ninhos, dormitórios ou locais de alimentação das aves, segundo o ICMBio. Fonte: elaborado pela autora.</p>
+  <p>Também se recomenda evitar o flash em fotografias de perto, falar baixo, permanecer nos caminhos e não arrancar folhas, flores ou cascas das árvores, que servem de abrigo e alimento às aves. Se a ave muda de comportamento ou foge, a aproximação foi excessiva.</p>
+  <div class="box">
+    <b>Ave ferida ou morta</b>
+    <p>Não toque nem recolha o animal. Avise a equipe do parque, que aciona o atendimento adequado. O cuidado protege a ave e também as pessoas, diante do risco de transmissão de doenças.</p>
+  </div>
+</section>
+
+<section class="end" id="fim">
+  <p><span>Seguir passarinhando</span><br><span>é o convite deste manual.</span></p>
+  <p><span>As aves continuam no parque,</span><br><span>nos quintais e nas árvores</span><br><span>das calçadas, à espera</span><br><span>de um olhar mais atento.</span></p>
+  <p><span>Quem aprende a reconhecê-las</span><br><span>passa também a cuidar</span><br><span>das árvores, da água</span><br><span>e dos lugares onde vivem.</span></p>
+  <p><span>Com o tempo, ver um tucano</span><br><span>ou um pica-pau no caminho</span><br><span>deixa de ser surpresa</span><br><span>e passa a fazer parte</span><br><span>do jeito de viver a cidade.</span></p>
+</section>
+<section class="page refs" id="refs">
+  <h2>Referências</h2>
+  <p>BRASIL. Instituto Chico Mendes de Conservação da Biodiversidade. <b>Vem passarinhar!</b> Guia para observação de aves nas unidades de conservação federais. Brasília, DF: ICMBio, 2025. Disponível em: <a href="https://www.gov.br/icmbio/pt-br/assuntos/observacao-de-aves/Guia_Vem_Passarinhar_20251.pdf">gov.br/icmbio</a>.</p>
+  <p>BRASIL. Ministério do Turismo. <b>Guia de boas práticas do turismo de observação de aves no Brasil</b>. 1. ed. Brasília, DF: MTur, 2025. Disponível em: <a href="https://www.gov.br/turismo/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/produtos-e-experiencias-turisticas/turismo-de-aves/guia-de-boas-praticas-turismo-de-observacao-de-aves-mtur.pdf">gov.br/turismo</a>.</p>
+  <p>CARVALHO, Guto; HINGST-ZAHER, Erika. <b>Observação de aves</b>: torres, abrigos e mobiliário de apoio. São Paulo: Tijd Edições, 2019.</p>
+  <p>PARQUE IBIRAPUERA CONSERVAÇÃO. <b>Flora e avifauna do Parque Ibirapuera</b>. Ilustração e design gráfico de Helena Cortez; fotos de Pedro Cristales e Aldo Cruz. São Paulo, [20--]. Mapa.</p>
+  <p>A PASSARINHÓLOGA. <b>Carcará (<i>Caracara plancus</i>)</b>. [<i>S. l.</i>]: A Passarinhóloga, [20--]. Disponível em: <a href="https://apassarinhologa.com.br/carcara-caracara-plancus/">apassarinhologa.com.br</a>. Acesso em: 4 dez. 2026.</p>
+  <p>PRO HUNTERS. <b>Binóculo Victoptics 8x42 - Vector Optics</b>. [<i>S. l.</i>]: Pro Hunters, [20--]. Disponível em: <a href="https://prohunters.com.br/vector-optics-victoptics-8x42-binocular">prohunters.com.br</a>. Acesso em: 4 dez. 2026.</p>
+  <p>SÃO PAULO (Município). Secretaria Municipal do Verde e do Meio Ambiente. <b>Plano Diretor do Parque Ibirapuera</b>. Cadernos 1 e 2. São Paulo: SVMA, 2019.</p>
+  <div class="cred">
+    <p><b>Avistar Urbano</b><br>Arquitetura para observação de aves, pesquisa e educação ambiental</p>
+    <p>TFG Arquitetura e Urbanismo<br>Centro Universitário Belas Artes</p>
+    <p>Danielly Cippiciani<br>Orientação de Ivanir Reis Neves Abreu</p>
+    <p>São Paulo, 2026</p>
+  </div>
+  <a class="top-link" href="#inicio">voltar ao início</a>
+</section>
+
+</div>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="x" id="lbx" aria-label="Fechar">×</button><img id="lbi" alt=""><p id="lbt"></p></div>
+<script>
+{
+const act=[2,5,9,10,8,6,4,3,2,3,4,6,7,4,1];
+document.getElementById('bars').innerHTML=act.map(v=>`<i class="${v>=8?'hi':''}" style="height:${v*10}%"></i>`).join('');
+document.getElementById('hrs').innerHTML=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].map(h=>`<span>${h}h</span>`).join('');
+
+const kit=[
+ ['Binóculo','O modelo 8x42 é o mais indicado para iniciantes, como explica a Figura 1.'],
+ ['Caderno e lápis','Registro de data, hora, local, espécies e esboços das aves não identificadas.'],
+ ['Guia de campo','Livro ilustrado com as aves da região, como o Aves da Grande São Paulo, de Pedro Develey e Edson Endrigo.'],
+ ['Aplicativo','O Merlin Bird ID, gratuito, sugere a espécie a partir de uma foto ou do canto gravado.'],
+ ['Câmera','Opcional. Câmera com zoom ou o celular apoiado na ocular do binóculo.']
+];
+document.getElementById('kit').innerHTML=kit.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+
+const ords=[['Anseriformes','#6f4e3c',[1]],['Apodiformes','#b19785',[2]],['Columbiformes','#816c92',[3]],['Cuculiformes','#526987',[4,5]],['Falconiformes','#98b2b2',[6]],['Passeriformes','#92342d',[7,8,9,10,11,12,13,14,15]],['Pelecaniformes','#758d5e',[16,17]],['Piciformes','#d2a14f',[18,19]],['Psittaciformes','#d1ba8e',[20]]];
+const col=[];ords.forEach(([o,c,ns])=>ns.forEach(n=>col[n-1]=c));
+const all=[
+ ['irere','Irerê','Dendrocygna viduata','Pato de rosto branco que voa em bando assobiando.'],
+ ['tesoura','Beija-flor-tesoura','Eupetomena macroura','Grande, azul e verde, de cauda longa em tesoura.'],
+ ['avoante','Avoante','Zenaida auriculata','Pomba parda com pintas pretas na asa.'],
+ ['alma','Alma-de-gato','Piaya cayana','Ferrugínea, de cauda longa com pontas brancas.'],
+ ['anu','Anu-preto','Crotophaga ani','Todo preto, de bico alto, vive em grupos.'],
+ ['carcara','Carcará','Caracara plancus','Gavião de boné preto que caminha pelo gramado.'],
+ ['arapacu','Arapaçu-de-cerrado','Lepidocolaptes angustirostris','Sobe pelos troncos, de bico fino e curvo.'],
+ ['bemtevi','Bem-te-vi','Pitangus sulphuratus','Barriga amarela e cabeça listrada, canta o próprio nome.'],
+ ['cambacica','Cambacica','Coereba flaveola','Pequena, de barriga amarela e sobrancelha branca.'],
+ ['cardeal','Cardeal-do-nordeste','Paroaria dominicana','Cabeça vermelha sem topete e dorso cinza.'],
+ ['joao','João-de-barro','Furnarius rufus','Constrói o ninho de barro em forma de forno.'],
+ ['lavadeira','Lavadeira-mascarada','Fluvicola nengeta','Branca, de asas pretas e faixa escura no olho.'],
+ ['pitiguari','Pitiguari','Cyclarhis gujanensis','Esverdeado, mais ouvido que visto.'],
+ ['sabia','Sabiá-laranjeira','Turdus rufiventris','Barriga alaranjada e canto melodioso ao amanhecer.'],
+ ['sanhaco','Sanhaçu-cinzento','Tangara sayaca','Cinza-azulado, frequenta árvores frutíferas.'],
+ ['garca','Garça-moura','Ardea cocoi','Maior garça do Brasil, acinzentada, pesca parada na margem.'],
+ ['soco','Socozinho','Butorides striata','Garça pequena que espera imóvel pelos peixes.'],
+ ['picapau','Pica-pau-de-cabeça-amarela','Celeus flavescens','Topete amarelo e corpo preto barrado de creme.'],
+ ['tucano','Tucanuçu','Ramphastos toco','Maior tucano, de bico laranja com ponta preta.'],
+ ['periquito','Periquito-rico','Brotogeris tirica','Todo verde, em bandos barulhentos.']
+];
+let store={};try{store=JSON.parse(localStorage.getItem('avistar-vistas')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('avistar-vistas',JSON.stringify(store))}catch(e){}};
+const bEl=document.getElementById('birds');
+document.getElementById('ord').innerHTML=ords.map(([o,c,ns])=>`<div><p>${o}</p>${ns.map(n=>`<span><b class="dot" style="background:${c}">${n}</b>${all[n-1][1]}</span>`).join('')}</div>`).join('');
+const render=()=>{
+ bEl.innerHTML=`<table class="q birds"><thead><tr><th>Nº</th><th></th><th>Espécie</th><th>Vi</th></tr></thead><tbody>${all.map(([id,n,s,d],i)=>`<tr><td class="no"><span class="dot" style="background:${col[i]}">${i+1}</span></td><td class="ph"><button type="button" class="thumb" data-i="${i}" aria-label="Ampliar foto de ${n}"><img src="img/aves/${id}.jpg" alt="" loading="lazy" width="60" height="60"></button></td><td>${n}<em>${s}</em><span class="d">${d}</span></td><td class="v"><button type="button" class="seen" data-id="${id}" aria-pressed="${!!store[id]}" aria-label="Marcar ${n} como avistada">${store[id]?'vi':''}</button></td></tr>`).join('')}</tbody></table>`;
+ document.getElementById('n').textContent=all.filter(b=>store[b[0]]).length;
+ document.getElementById('t').textContent=all.length;
+};
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt');
+const openLb=i=>{const [id,n,sc]=all[i];lbi.src='img/aves/g/'+id+'.jpg';lbi.alt=n;lbt.innerHTML=n+'<em>'+sc+'</em><small>'+(id==='carcara'?'Fotografia: A Passarinhóloga':'Fotografia: Pedro Cristales')+'</small>';lb.classList.add('on');document.getElementById('lbx').focus()};
+const closeLb=()=>{lb.classList.remove('on');lbi.src=''};
+lb.addEventListener('click',e=>{if(e.target!==lbi)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-full]');if(!z)return;lbi.src=z.dataset.full;lbi.alt=z.dataset.cap||'';lbt.textContent=z.dataset.cap||'';lb.classList.add('on');document.getElementById('lbx').focus()});
+bEl.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){openLb(+t.dataset.i);return}});
+bEl.addEventListener('click',e=>{const b=e.target.closest('.seen');if(!b)return;store[b.dataset.id]=!store[b.dataset.id];save();render()});
+document.getElementById('reset').addEventListener('click',()=>{store={};save();render()});
+render();
+
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+document.getElementById('apps').innerHTML=[
+ ['eBird','listas de espécies usadas em pesquisas','https://ebird.org'],
+ ['WikiAves','fotos e sons de aves brasileiras','https://www.wikiaves.com.br'],
+ ['Xeno-canto','acervo de cantos de aves','https://xeno-canto.org'],
+ ['Merlin Bird ID','identificação por foto e por som','https://merlin.allaboutbirds.org']
+].map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noopener"><span><b>${n}</b><span>${d}</span></span>${arrow}</a>`).join('');
+
+const links=[...document.querySelectorAll('#menu a')];
+const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
+const mark=()=>{let k=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));const on=links[k],m=document.getElementById('menu');if(on)m.scrollLeft=on.offsetLeft-m.clientWidth/2+on.offsetWidth/2};
+let tick=false;window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{mark();tick=false})}},{passive:true});mark();
+}
+</script>
+</body>
+</html>
