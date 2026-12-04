@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avistar Urbano · Caderno do TFG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  o mesmo do manual, sóbrio
+   IDEA   o caderno do TFG folheado como livro
+   PICTURE o próprio caderno, aberto no centro da tela
+   COLOUR fundo cinza-claro do manual, barra verde #2E4926
+   TYPE   Outfit
+   LAYOUT barra no topo, livro ao centro, controles embaixo */
+:root{--g:#2E4926;--c:#6a9476}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#e9e8e2;color:#3a3f38;font:300 15px/1.4 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+header{background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;min-height:52px;flex:none}
+header a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px}
+header a svg{width:18px;height:18px}
+header .t{margin-left:auto;font-weight:400;font-size:14px;letter-spacing:.03em;text-transform:uppercase;text-align:right}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+#book{flex:none}
+#load{font-size:14px;color:#6f756d}
+footer{flex:none;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px 14px}
+footer button{width:44px;height:44px;border-radius:50%;border:1px solid var(--g);background:#fff;color:var(--g);cursor:pointer;display:grid;place-items:center}
+footer button:disabled{opacity:.35;cursor:default}
+footer svg{width:20px;height:20px}
+#pg{min-width:90px;text-align:center;font-size:14px;font-weight:400;color:var(--g)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.hint{font-size:12px;color:#6f756d;text-align:center;padding:0 14px 4px;flex:none}
+</style>
+</head>
+<body oncontextmenu="return false">
+<header>
+  <a href="../#fim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao manual</a>
+  <span class="t">Avistar Urbano · Caderno</span>
+</header>
+<main><div id="load">Carregando o caderno…</div><div id="book"></div></main>
+<p class="hint">Arraste o canto da página ou use as setas para folhear.</p>
+<footer>
+  <button type="button" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span id="pg" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</footer>
+<script src="page-flip.browser.js"></script>
+<script>
+{
+const N=155;
+const imgs=Array.from({length:N},(_,i)=>'pg/'+String(i+1).padStart(3,'0')+'.jpg');
+const main=document.querySelector('main'),book=document.getElementById('book'),pg=document.getElementById('pg'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const size=()=>{const h=main.clientHeight-28,w=main.clientWidth-28;const two=w>=h*1.4;const s=Math.floor(Math.min(two?w/2:w,h))-10;return {s,two}};
+const {s,two}=size();
+book.style.width=(two?2*s:s)+'px';book.style.height=s+'px';
+const flip=new St.PageFlip(book,{width:s,height:s,size:'fixed',autoSize:false,showCover:true,usePortrait:true,mobileScrollSupport:false,drawShadow:true,maxShadowOpacity:.35,flippingTime:700});
+flip.loadFromImages(imgs);
+const upd=()=>{const i=flip.getCurrentPageIndex();const o=flip.getOrientation();
+  pg.textContent=(o==='landscape'&&i>0&&i<N-1)?`${i+1}–${Math.min(i+2,N)} / ${N}`:`${i+1} / ${N}`;
+  prev.disabled=i===0;next.disabled=i>=N-(o==='landscape'?2:1)};
+flip.on('init',()=>{document.getElementById('load').remove();upd()});
+flip.on('flip',upd);flip.on('changeOrientation',upd);
+prev.addEventListener('click',()=>flip.flipPrev());
+next.addEventListener('click',()=>flip.flipNext());
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')flip.flipPrev();if(e.key==='ArrowRight')flip.flipNext()});
+document.addEventListener('dragstart',e=>e.preventDefault());
+let rw=window.innerWidth,rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(window.innerWidth-rw)>80)location.reload()},400)});
+}
+</script>
+</body>
+</html>
